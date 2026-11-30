@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -256,7 +255,7 @@ Program received signal SIGSEGV, Segmentation fault.
 </code></pre></div></div><br>
 
 <p class="plain-text">Resumiendo, el exploit llama a <code class="language-plaintext highlighter-rouge">hof</code> para guardar la cadena <code class="language-plaintext highlighter-rouge">/bin/sh</code> en la dirección <code class="language-plaintext highlighter-rouge">0x4040b0</code>, luego llama a <code class="language-plaintext highlighter-rouge">flag</code> y rellena con <code class="language-plaintext highlighter-rouge">A's</code> el offset hasta el return address, en él llama a <code class="language-plaintext highlighter-rouge">pop rdi</code> que guarda la dirección <code class="language-plaintext highlighter-rouge">0x4040b0</code> en <code class="language-plaintext highlighter-rouge">rdi</code> y finalmente llama a <code class="language-plaintext highlighter-rouge">system</code>, como en esa dirección guardamos la string de <code class="language-plaintext highlighter-rouge">/bin/sh</code> devuelve una shell.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3</span><span class="p">
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, p64
 

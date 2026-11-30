@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -217,7 +216,7 @@ AAAA
 </code></pre></div></div><br>
 
 <p class="plain-text">Probaremos enviar los punteros en las posiciones válidas una a la vez, mirando los resultados luego del 10 todos son punteros <code class="language-plaintext highlighter-rouge">null</code> y ningun leak interesante.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, log
 
@@ -290,7 +289,7 @@ GOT protection: </span><span class="am">Partial RELRO</span><span class="p"> | F
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces, ahora el exploit usa <code class="language-plaintext highlighter-rouge">%11$s</code> para mostrar como string el contenido de la posición <code class="language-plaintext highlighter-rouge">11</code>, rellenamos el qword y para esa posición le pasamos la entrada <code class="language-plaintext highlighter-rouge">got</code> de la función <code class="language-plaintext highlighter-rouge">strtol</code>, entonces ejecutará algo como <code class="language-plaintext highlighter-rouge">printf(strtol@got)</code> que muestra la dirección de <code class="language-plaintext highlighter-rouge">strtol</code> en memoria y al restar el offset nos da la dirección base de libc.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, p64, u64, log
 
@@ -343,7 +342,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Crearemos una función que escriba un <code class="language-plaintext highlighter-rouge">qword</code> en una dirección específica a través de un format string y una primitiva <code class="language-plaintext highlighter-rouge">write-what-where</code>, iniciamos creando un array con <code class="language-plaintext highlighter-rouge">8</code> tuplas que contienen la dirección donde queremos escribir el byte y el <code class="language-plaintext highlighter-rouge">byte</code> que queremos escribir, una vez lo creamos ordenaremos las tuplas usando <code class="language-plaintext highlighter-rouge">sorted</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="o">def</span><span class="na"> write</span><span class="p">(</span><span class="ra">what</span><span class="p">,</span><span class="ra"> where</span><span class="p">):
     payload  </span><span class="o">= </span><span class="no">b</span><span class="s">""</span><span class="p">
 
@@ -374,7 +373,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Nuestro payload inicia escribiendo un payload de format string para escribir en la posición indicada con <code class="language-plaintext highlighter-rouge">%</code> partiendo desde la <code class="language-plaintext highlighter-rouge">49</code> un byte con <code class="language-plaintext highlighter-rouge">$hhn</code> que toma de la resta del valor menos los bytes escritos, luego de ello rellenamos hasta <code class="language-plaintext highlighter-rouge">312</code> bytes y finalizamos con los <code class="language-plaintext highlighter-rouge">8</code> qwords en las posiciones donde se deben escribir los bytes.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="p">    written </span><span class="o">= </span><span class="mi">0</span><span class="p">
     i</span><span class="o"> =</span><span class="mi"> 49</span><span class="p">
 
@@ -394,7 +393,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Ahora nuestro exploit luce de esta forma, luego de definir la función escribimos en la entrada <code class="language-plaintext highlighter-rouge">got</code> de <code class="language-plaintext highlighter-rouge">strtol</code> la dirección hacia la función <code class="language-plaintext highlighter-rouge">getenv</code>, esto lo podemos comprobar desde <code class="language-plaintext highlighter-rouge">gdb</code>, ahora al llamar a <code class="language-plaintext highlighter-rouge">strtol</code> en realidad llamará a <code class="language-plaintext highlighter-rouge">getenv</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, p64, u64
 
@@ -449,7 +448,7 @@ Program received signal SIGINT, Interrupt.
 </code></pre></div></div><br>
 
 <p class="plain-text">Una vez la condición se cumple podemos hacer leaks mas allá de la posición <code class="language-plaintext highlighter-rouge">57</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, p64, u64, log
 
@@ -514,7 +513,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> | </span><span clas
 </code></pre></div></div><br>
 
 <p class="plain-text">Una vez hacemos el leak del stack restauramos <code class="language-plaintext highlighter-rouge">strtol</code> por su valor inicial, entonces si intentamos mostrar un valor mayor a <code class="language-plaintext highlighter-rouge">57</code> saldrá del programa lo que quiere decir que llegará al <code class="language-plaintext highlighter-rouge">ret</code> del <code class="language-plaintext highlighter-rouge">main</code> para salir, podemos usar ese <code class="language-plaintext highlighter-rouge">ret</code> para ejecutar un ropchain.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn </span><span class="o">import</span><span class="p"> gdb, p64, u64, log
 
@@ -560,7 +559,7 @@ shell.interactive()</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Nuestro exploit calcula la posición del <code class="language-plaintext highlighter-rouge">rsp</code> cuando llegamos al <code class="language-plaintext highlighter-rouge">ret</code> luego escribe ahí con la primitiva <code class="language-plaintext highlighter-rouge">write-what-where</code> el ropchain una dirección a la vez hasta completarlo.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, p64, u64
 

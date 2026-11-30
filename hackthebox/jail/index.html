@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -271,7 +270,7 @@ Using host libthread_db library "</span><span class="ve">/lib/x86_64-linux-gnu/l
 </code></pre></div></div><br>
 
 <p class="plain-text">El buffer vulnerable inicia en <code class="language-plaintext highlighter-rouge">ebp - 24</code>, para comprobarlo lo llenaremos con <code class="language-plaintext highlighter-rouge">24 A's</code>, luego <code class="language-plaintext highlighter-rouge">4 B's</code> que deberian sobreescribir el valor de <code class="language-plaintext highlighter-rouge">ebp</code> y <code class="language-plaintext highlighter-rouge">4 C's</code> para el retorno</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/pỳthon3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote
 
@@ -306,7 +305,7 @@ Thread 2.1 "jail" received signal SIGSEGV, Segmentation fault.
 </code></pre></div></div><br>
 
 <p class="plain-text">Necesitamos conocer la dirección del shellcode para apuntar a el en el retorno, para ello podemos habilitar la función <code class="language-plaintext highlighter-rouge">DEBUG</code> antes reverseada que en caso de estar habilitada mostraba la dirección de la variable de destino, escribimos esto en python</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/pỳthon3
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="p">remote, log
 
@@ -377,7 +376,7 @@ Program received signal SIGSEGV, Segmentation fault.
 </code></pre></div></div><br>
 
 <p class="plain-text">El tipo de <a href="https://github.com/xchg2pwn/BinaryExploitation/blob/main/shellcode/bin_sh.asm">shellcode</a> que generalmente usariamos en este tipo de exploits simplemente llama a la función a <code class="language-plaintext highlighter-rouge">execve</code> para ejecutar el comando <code class="language-plaintext highlighter-rouge">/bin/sh</code></p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="asm"><div class="highlight"><pre class="highlight">
 <code><span class="no">global</span><span class="na"> _start
 
 _start</span><span class="p">:
@@ -412,7 +411,7 @@ _start</span><span class="p">:
 </code></pre></div></div><br>
 
 <p class="plain-text">La solución es simple, usar <code class="language-plaintext highlighter-rouge">dup2(2,0)</code> para redirigir el <code class="language-plaintext highlighter-rouge">stdin</code> al descriptor del socket</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="asm"><div class="highlight"><pre class="highlight">
 <code><span class="no">global</span><span class="na"> _start
 
 _start</span><span class="p">:
@@ -446,7 +445,7 @@ _start</span><span class="p">:
 </code></pre></div></div><br>
 
 <p class="plain-text">El exploit final enviara basura hasta antes del retorno que apuntara al shellcode del que calculamos su direccion con el <code class="language-plaintext highlighter-rouge">leak</code>, al hacerlo intepretarse nos dara una shell</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/pỳthon3
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="p">remote, p32
 
@@ -492,7 +491,7 @@ JMP Instructions
 </code></pre></div></div><br>
 
 <p class="plain-text">El exploit final es exactamente igual solo cambiando la <code class="language-plaintext highlighter-rouge">direccion</code> por la del gadget</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/pỳthon3
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="p">remote, p32
 
@@ -571,7 +570,7 @@ drwx-wx--x root user 6 B Mon Jul  3 23:33:56 2017 </span><span class="az"> /m
 </code></pre></div></div><br>
 
 <p class="plain-text">La explotacion es simple, crear un compilado que cambie nuestro uid/gid a <code class="language-plaintext highlighter-rouge">1000</code> y nos otorgue una shell, copiarlo a la montura y asignarles permisos <code class="language-plaintext highlighter-rouge">suid</code> y <code class="language-plaintext highlighter-rouge">sgid</code></p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="c"><div class="highlight"><pre class="highlight">
 <code><span class="o">#include </span><span class="s">&ltstdlib.h>
 </span><span class="o">#include </span><span class="s">&ltunistd.h>
 

@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -289,7 +288,7 @@ Program received signal SIGSEGV, Segmentation fault.
 </code></pre></div></div><br>
 
 <p class="plain-text">El primer exploit envia <code class="language-plaintext highlighter-rouge">A's</code> para rellenar el offset hasta el return address, nuestra cadena <code class="language-plaintext highlighter-rouge">ROP</code> inicia llamando a la función <code class="language-plaintext highlighter-rouge">updateCommand</code>, lo primero que se envia en el stack es la dirección de retorno que será a donde retorna al terminar la función, le pasamos el primer argumento como posición <code class="language-plaintext highlighter-rouge">0</code> y el primer caracter de la cadena <code class="language-plaintext highlighter-rouge">/bin/sh</code> que es <code class="language-plaintext highlighter-rouge">/</code>, además enviamos unas <code class="language-plaintext highlighter-rouge">C's</code> para que se guarden en el stack.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, p32, u8
 
@@ -372,7 +371,7 @@ Gadgets
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces, nuestro exploit es un bucle que llama a <code class="language-plaintext highlighter-rouge">updateCommand</code> pasándole los 2 argumentos, la posición y el caracter, y en la dirección de retorno limpiamos el stack para pasar a la siguiente iteración hasta que se completen todos los caracteres.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, p32, u8
 
@@ -431,7 +430,7 @@ Breakpoint 2,</span><span class="az"> 0x0804921d</span><span class="p"> in</span
 </code></pre></div></div><br>
 
 <p class="plain-text">El exploit final llena caracter por caracter llamando a la función <code class="language-plaintext highlighter-rouge">updateCommand</code> la variable <code class="language-plaintext highlighter-rouge">command</code> con la cadena <code class="language-plaintext highlighter-rouge">/bin/sh</code> y cuando termina el bucle llama a la función <code class="language-plaintext highlighter-rouge">execCommand</code> que ejecuta la variable <code class="language-plaintext highlighter-rouge">command</code> con <code class="language-plaintext highlighter-rouge">system</code> y devuelve la shell.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, p32, u8
 

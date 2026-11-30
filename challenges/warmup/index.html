@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -194,7 +193,7 @@ Program received signal SIGINT, Interrupt.
 </code></pre></div></div><br>
 
 <p class="plain-text">Podemos automatizar todo este proceso desde un exploit en <code class="language-plaintext highlighter-rouge">python</code>, recibimos la dirección y le restamos el offset para obtener <code class="language-plaintext highlighter-rouge">libc</code> base para usarla después.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb
 
@@ -298,7 +297,7 @@ Program received signal SIGSEGV, Segmentation fault.
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces, enviamos en el segundo payload el offset hasta el valor de <code class="language-plaintext highlighter-rouge">rbp</code> y en el valor de <code class="language-plaintext highlighter-rouge">rbp</code> enviamos la dirección <code class="language-plaintext highlighter-rouge">0x404060</code> de la variable <code class="language-plaintext highlighter-rouge">name</code>, luego ejecutamos un <code class="language-plaintext highlighter-rouge">leave; ret;</code> para hacer el stack pivot al <code class="language-plaintext highlighter-rouge">payload1</code> donde enviamos algunos bytes.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn </span><span class="o">import</span><span class="p"> gdb, p64
 
@@ -394,7 +393,7 @@ Program received signal SIGSEGV, Segmentation fault.
 </code></pre></div></div><br>
 
 <p class="plain-text">Nuestro exploit final en <code class="language-plaintext highlighter-rouge">payload2</code> rellena con <code class="language-plaintext highlighter-rouge">A's</code> el offset y luego ejecuta un stack pivot hacia el <code class="language-plaintext highlighter-rouge">payload1</code> donde ejecuta nuestro ropchain que nos devuelve una shell.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, p64
 

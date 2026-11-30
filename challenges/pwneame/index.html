@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -206,7 +205,7 @@ cd80</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces iniciamos nuestro exploit estableciendo un breakpoint en el <code class="language-plaintext highlighter-rouge">call rdx</code> y lo que enviaremos cuando nos pida un input será simplemente <code class="language-plaintext highlighter-rouge">8</code> nops o <code class="language-plaintext highlighter-rouge">0x90</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, context, asm
 
@@ -242,7 +241,7 @@ pwndbg></span><span class="p"> si
 </code></pre></div></div><br>
 
 <p class="plain-text">Si podemos ejecutar shellcode normalmente enviamos un shellcode como este de <code class="language-plaintext highlighter-rouge">21</code> bytes que ejecute un <code class="language-plaintext highlighter-rouge">execve("/bin/sh", NULL, NULL);</code> sin embargo por la limitación en la <code class="language-plaintext highlighter-rouge">syscall</code> al intentar ejecutarlo nos muestra <code class="language-plaintext highlighter-rouge">Forbidden</code> y no lo ejecuta.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, context, asm
 
@@ -278,7 +277,7 @@ Forbidden!
 
 <p class="plain-text">Una técnica muy conocida es aplicar una operación <code class="language-plaintext highlighter-rouge">xor</code> al shellcode, en este caso con la key <code class="language-plaintext highlighter-rouge">0x1</code> y enviar un decoder que en este caso funciona de la siguiente forma.</p>
 <p class="plain-text">El decoder inicia guardando la longitud del shellcode en <code class="language-plaintext highlighter-rouge">rcx</code>, guarda en <code class="language-plaintext highlighter-rouge">rdi</code> la dirección donde inicia y hace un <code class="language-plaintext highlighter-rouge">short jump</code> para evitar ejecutar el shellcode xoreado, luego realiza un bucle donde por cada iteración realiza el mismo <code class="language-plaintext highlighter-rouge">xor</code> en el byte y decremente <code class="language-plaintext highlighter-rouge">rcx</code>, incrementa <code class="language-plaintext highlighter-rouge">rdi</code> para pasar al siguiente byte y continúa hasta que <code class="language-plaintext highlighter-rouge">rcx</code> llega a <code class="language-plaintext highlighter-rouge">0</code> y salta al shellcode original que ya ha sido decodeado con el <code class="language-plaintext highlighter-rouge">xor</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, context, asm, xor
 
@@ -344,7 +343,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces, nuestro shellcode guarda en <code class="language-plaintext highlighter-rouge">rax</code> la dirección de <code class="language-plaintext highlighter-rouge">mprotect</code> a partir del registro <code class="language-plaintext highlighter-rouge">rcx</code>, luego en <code class="language-plaintext highlighter-rouge">rdi</code> la dirección <code class="language-plaintext highlighter-rouge">0xcafe0000</code> que es donde queremos modificar, en <code class="language-plaintext highlighter-rouge">rsi</code> la longitud <code class="language-plaintext highlighter-rouge">0x1000</code> y finalmente en <code class="language-plaintext highlighter-rouge">rdx</code> los privilegios <code class="language-plaintext highlighter-rouge">7</code> que equivale a <code class="language-plaintext highlighter-rouge">rwx</code>, una vez seteados llamamos a rax que contiene el <code class="language-plaintext highlighter-rouge">mprotect</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, context, asm
 
@@ -402,7 +401,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Nuestro exploit final inicia ejecutando <code class="language-plaintext highlighter-rouge">mprotect</code> para cambiar los permisos a <code class="language-plaintext highlighter-rouge">rwx</code> y luego ya ejecuta el decoder que anteriormente vimos como funciona, una vez que se restauramos el shellcode original con <code class="language-plaintext highlighter-rouge">execve</code> lo ejecuta y nos otorga la shell.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, context, asm, xor
 
@@ -467,7 +466,7 @@ uid=1000(user) gid=1000(user) groups=1000(user)
 <br><h3 class="post-title">Explotación 2</h3><br>
 
 <p class="plain-text">Otra forma interesante ya que nos otorgan el archivo <code class="language-plaintext highlighter-rouge">libc.so.6</code> es obtener la dirección base de libc, esto lo hacemos accediendo a la estructura <code class="language-plaintext highlighter-rouge">TCB</code> en el segmento <code class="language-plaintext highlighter-rouge">fs</code> en el offset <code class="language-plaintext highlighter-rouge">0x0</code>, guardamos en <code class="language-plaintext highlighter-rouge">rax</code> el qword que se encuentra en el offset <code class="language-plaintext highlighter-rouge">0xb20</code> de la dirección obtenida, este offset contiene la dirección base de libc.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, context, asm
 
@@ -538,7 +537,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces, obtenemos la dirección libc base en <code class="language-plaintext highlighter-rouge">rax</code> y la copiamos en <code class="language-plaintext highlighter-rouge">rdi</code>, a <code class="language-plaintext highlighter-rouge">rdi</code> le sumamos el offset de <code class="language-plaintext highlighter-rouge">/bin/sh</code> y a <code class="language-plaintext highlighter-rouge">rax</code> el de de <code class="language-plaintext highlighter-rouge">system</code> que luego llamaremos.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, context, asm
 
@@ -571,7 +570,7 @@ shell.interactive()</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Este problema lo solucionamos alineando un stack al ejecutar un <code class="language-plaintext highlighter-rouge">add rsp, 8</code> antes de la llamada, entonces nuestro exploit calcula la dirección de libc base y al sumar los offsets podemos ejecutar un <code class="language-plaintext highlighter-rouge">system("/bin/sh");</code> que nos devuelve una shell.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, context, asm
 

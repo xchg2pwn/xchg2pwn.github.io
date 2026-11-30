@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -257,7 +256,7 @@ ENTER COMMAND:</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Podemos crear un script en <code class="language-plaintext highlighter-rouge">python</code> que se encargue de conectarse, obtener el código abusando del leak y enviarlo, después entramos en modo <code class="language-plaintext highlighter-rouge">interactivo</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="p">remote
 
@@ -428,7 +427,7 @@ YNY</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Para probarlo podemos enviar en el campo <code class="language-plaintext highlighter-rouge">3</code> varias veces <code class="language-plaintext highlighter-rouge">Y</code> hasta que el valor del campo <code class="language-plaintext highlighter-rouge">REPORT</code> cambie a <code class="language-plaintext highlighter-rouge">Y</code> y cuando lo haga nos muestre los <code class="language-plaintext highlighter-rouge">bytes</code> enviados.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="p">remote, log
 
@@ -468,7 +467,7 @@ bar </span><span class="o">= </span><span class="p">log.progress(</span><span cl
 </code></pre></div></div><br>
 
 <p class="plain-text">Para automatizar el conseguir el <code class="language-plaintext highlighter-rouge">código</code> para conectarnos y sobreescribir el valor de <code class="language-plaintext highlighter-rouge">REPORT</code> para habilitarlo podemos hacerlo con un pequeño script en python.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3</span><span class="p">
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="p">remote
 
@@ -599,7 +598,7 @@ uid=1000(anansi) gid=1003(webdev) groups=1000(anansi)
 </code></pre></div></div><br>
 
 <p class="plain-text">Ahora podemos agregar esta parte final al script y nos queda un pequeño <code class="language-plaintext highlighter-rouge">autopwn</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3</span><span class="p">
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="p">remote
 
@@ -738,7 +737,7 @@ LEGEND: </span><span class="am">STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Crearemos nuestro exploit que en el primer argumento envíe <code class="language-plaintext highlighter-rouge">29</code> veces la dirección <code class="language-plaintext highlighter-rouge">0x804a080</code> para que sean los <code class="language-plaintext highlighter-rouge">116</code> bytes, y en el segundo un <a href="https://github.com/xchg2pwn/BinaryExploitation/blob/main/shellcode/bin_sh.asm">shellcode</a> de una <code class="language-plaintext highlighter-rouge">/bin/sh</code>, de esta forma cuando en algun punto salte a esa dirección se ejecutará.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">import</span><span class="p"> sys
 
@@ -831,7 +830,7 @@ Key file is compromised.
 </code></pre></div></div><br>
 
 <p class="plain-text">Podemos crear un script en <code class="language-plaintext highlighter-rouge">python</code> para que se conecte al puerto <code class="language-plaintext highlighter-rouge">7075</code> y despues de la comprobación en ese pequeño margen de <code class="language-plaintext highlighter-rouge">tiempo</code> crear el enlace simbólico, de esta manera al hacer la comparación seran iguales y nos dará la <code class="language-plaintext highlighter-rouge">/bin/sh</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">import </span><span class="p">os, socket, telnetlib
 
@@ -894,7 +893,7 @@ uid=1001(puck) gid=1001(puck) groups=1001(puck)
 </code></pre></div></div><br>
 
 <p class="plain-text">Ya que toma los argumentos de un archivo podemos crear un <code class="language-plaintext highlighter-rouge">.msg</code> de 2 lineas y pasando los argumentos con <code class="language-plaintext highlighter-rouge">10</code> y <code class="language-plaintext highlighter-rouge">200</code> bytes respectivamente separandolos por <code class="language-plaintext highlighter-rouge">|</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="p">
 payload  </span><span class="o">= </span><span class="no">b</span><span class="s">""</span><span class="p">
@@ -1017,7 +1016,7 @@ GOT protection: </span><span class="am">Partial RELRO</span><span class="p"> | F
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces, en la primera línea escribiremos <code class="language-plaintext highlighter-rouge">212</code> bytes de offset y el puntero del <code class="language-plaintext highlighter-rouge">requestername</code> de la siguiente línea lo sobrescribiremos con la dirección de <code class="language-plaintext highlighter-rouge">strtok@got</code>, entonces cuando escriba los valores de la siguiente linea copiará las primeras <code class="language-plaintext highlighter-rouge">4 C's</code> iniciales a la dirección de <code class="language-plaintext highlighter-rouge">strtok@got</code> que se ejecuta después.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="p">p32
 
@@ -1155,7 +1154,7 @@ Gadgets
 </code></pre></div></div><br>
 
 <p class="plain-text">En lugar de las <code class="language-plaintext highlighter-rouge">C's</code>, enviamos el gadget que provocará que al retornar nuestro return address apunte a las <code class="language-plaintext highlighter-rouge">B's</code> y de esa forma controlemos el stack completamente.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> p32
 
@@ -1238,7 +1237,7 @@ JMP Instructions
 </code></pre></div></div><br>
 
 <p class="plain-text">La siguiente función es una implementación para sumar el contenido de una dirección al registro <code class="language-plaintext highlighter-rouge">eax</code>, esta devuelve un pequeño ropchain que se sumará al principal.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="o">def</span><span class="na"> add</span><span class="p">(</span><span class="ra">addr</span><span class="p">):
     rop</span><span class="o">  =</span><span class="no"> b</span><span class="s">""</span><span class="p">
     rop</span><span class="o"> +=</span><span class="p"> p32(</span><span class="mi">0x804859d</span><span class="p">)</span><span class="c1">        # pop ebx; ret;</span><span class="p">
@@ -1248,7 +1247,7 @@ JMP Instructions
 </code></pre></div></div><br>
 
 <p class="plain-text">Ya que no tenemos un leak de libc tendremos que buscar otra forma de llegar a <code class="language-plaintext highlighter-rouge">system</code>, para ello creamos un pequeño script que busque posibles <code class="language-plaintext highlighter-rouge">funciones</code> dentro del propio binario y su diferencia con la función <code class="language-plaintext highlighter-rouge">system</code> de libc, de esta forma podemos desreferenciar la función y sumarle el offset para conseguir a <code class="language-plaintext highlighter-rouge">system</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from </span><span class="p">pwn </span><span class="o">import </span><span class="mi">*</span><span class="p">
 
@@ -1314,7 +1313,7 @@ Searching for value: '/tmp/foo'
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces, nuestro ropchain inicia llamando a <code class="language-plaintext highlighter-rouge">register_tm_clones</code> para establecer <code class="language-plaintext highlighter-rouge">eax</code> en <code class="language-plaintext highlighter-rouge">0</code>, luego le suma el contenido de <code class="language-plaintext highlighter-rouge">atol@got</code> por lo que ahora <code class="language-plaintext highlighter-rouge">eax</code> tiene el valor de <code class="language-plaintext highlighter-rouge">atol</code> en libc, luego suma las direcciones que contienen los offsets a <code class="language-plaintext highlighter-rouge">0xe900</code> y finalmente llama a <code class="language-plaintext highlighter-rouge">system</code> pasándole como argumento la dirección de <code class="language-plaintext highlighter-rouge">/tmp/foo</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="p">rop  </span><span class="o">= </span><span class="no">b</span><span class="s">""</span><span class="p">
 rop</span><span class="o"> +=</span><span class="p"> p32(</span><span class="mi">0x8048790</span><span class="p">)</span><span class="c1"> # register_tm_clones()</span><span class="p">
 rop</span><span class="o"> +=</span><span class="p"> add(</span><span class="mi">0x804b04c</span><span class="p">)</span><span class="c1"> # atol@got</span><span class="p">
@@ -1325,7 +1324,7 @@ rop</span><span class="o"> +=</span><span class="p"> p32(</span><span class="mi"
 </code></pre></div></div><br>
 
 <p class="plain-text">Resumiendo el exploit final, para tomar el primer control sobrescribe el valor de <code class="language-plaintext highlighter-rouge">strtok@got</code> con el stack pivot que limpia el stack y retorna al ropchain que ejecuta un <code class="language-plaintext highlighter-rouge">system("/tmp/foo")</code>, luego escribe todo el payload en el archivo <code class="language-plaintext highlighter-rouge">exploit.msg</code> de la tarea cron, finalmente escribe en <code class="language-plaintext highlighter-rouge">/tmp/foo</code> y le da permisos de ejecución, escribe el comando que queremos escribir que será uno que asigne privilegios <code class="language-plaintext highlighter-rouge">suid</code> a la <code class="language-plaintext highlighter-rouge">bash</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">import</span><span class="p"> os
 

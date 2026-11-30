@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -266,7 +265,7 @@ Program received signal SIGSEGV, Segmentation fault.
 </code></pre></div></div><br>
 
 <p class="plain-text">Resumiendo, guardamos la string <code class="language-plaintext highlighter-rouge">/bin/sh</code> en <code class="language-plaintext highlighter-rouge">rbp</code>, luego guardamos <code class="language-plaintext highlighter-rouge">system@plt</code> en <code class="language-plaintext highlighter-rouge">r13</code>, al llamar a <code class="language-plaintext highlighter-rouge">test</code> el puntero a la string en <code class="language-plaintext highlighter-rouge">rbp</code> se guarda en <code class="language-plaintext highlighter-rouge">rdi</code> y salta a <code class="language-plaintext highlighter-rouge">r13</code> por lo que como resultado obtenemos la ejecución de <code class="language-plaintext highlighter-rouge">system("/bin/sh")</code></p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote, p64
 
@@ -368,7 +367,7 @@ nth paddr        size vaddr       vsize perm name
 </code></pre></div></div><br>
 
 <p class="plain-text">La primera parte del exploit llama a <code class="language-plaintext highlighter-rouge">gets</code> guardando la entrada en la sección <code class="language-plaintext highlighter-rouge">.data</code>, aqui enviaremos la string <code class="language-plaintext highlighter-rouge">/bin/sh</code>, luego llamamos a <code class="language-plaintext highlighter-rouge">system</code> pasandole la direccion de <code class="language-plaintext highlighter-rouge">.data</code> como argumento, de esta forma obtenemos un <code class="language-plaintext highlighter-rouge">system("/bin/sh")</code></p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote, p64
 
@@ -448,7 +447,7 @@ GOT protection: </span><span class="am">Partial RELRO</span><span class="p"> | F
 </code></pre></div></div><br>
 
 <p class="plain-text">La idea es en un inicio ejecutar <code class="language-plaintext highlighter-rouge">system(puts@got)</code>, esto claramente ocasionara un error ya que intentara ejecutar los bytes de <code class="language-plaintext highlighter-rouge">puts@libc</code> pero este error se ve reflejado por lo que deberiamos obtener su direccion, luego de ello simplemente volvemos a <code class="language-plaintext highlighter-rouge">main</code></p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote, p64
 
@@ -478,7 +477,7 @@ b'sh: 1: \x90\x8f\x98\xeb:\x7f: not found\n'
 </code></pre></div></div><br>
 
 <p class="plain-text">Ya que lo recibimos en formato bytes usaremos <code class="language-plaintext highlighter-rouge">u64</code> para pasarlo a un valor entero</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="p">leak</span><span class="o"> =</span><span class="p"> u64(shell.recvline().strip()[</span><span class="mi">7</span><span class="p">:</span><span class="o">-</span><span class="mi">11</span><span class="p">].ljust(</span><span class="mi">8</span><span class="p">, </span><span class="no">b</span><span class="s">"</span><span class="mi">\x00</span><span class="s">"</span><span class="p">))  
 log.info(</span><span class="no">f</span><span class="s">"puts@libc: </span><span class="p">{</span><span class="no">hex</span><span class="p">(leak)}</span><span class="s">"</span><span class="p">)</span>
 </code></pre></div></div><br>
@@ -523,7 +522,7 @@ log.info(</span><span class="no">f</span><span class="s">"puts@libc: </span><spa
 </code></pre></div></div><br>
 
 <p class="plain-text">La primera parte del exploits se encarga de lekear la dirección de <code class="language-plaintext highlighter-rouge">puts</code> para obtener <code class="language-plaintext highlighter-rouge">libc</code> base, con los offsets conocidos guardamos <code class="language-plaintext highlighter-rouge">/bin/sh</code> en <code class="language-plaintext highlighter-rouge">rdi</code> y ejecutar <code class="language-plaintext highlighter-rouge">system</code></p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3</span><span class="p">
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote, p64, u64, log
 

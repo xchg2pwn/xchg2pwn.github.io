@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -225,7 +224,7 @@ Current space rocks: 62.79
 </code></pre></div></div><br>
 
 <p class="plain-text">El siguiente script en python itera sobre las posiciones del <code class="language-plaintext highlighter-rouge">1</code> al <code class="language-plaintext highlighter-rouge">9</code> que es la cantidad máxima debido a que tenemos la limitación de <code class="language-plaintext highlighter-rouge">srocks</code>, de esta forma podemos ver algunos punteros filtrados sin embargo ninguno de ellos nos es de verdadero interés.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, log
 
@@ -262,7 +261,7 @@ You have less than 20 space rocks! Are you sure you want to buy it?
 </code></pre></div></div><br>
 
 <p class="plain-text">Si miramos los punteros en las posiciones <code class="language-plaintext highlighter-rouge">10</code> al <code class="language-plaintext highlighter-rouge">18</code> encontramos otros punteros, la posición <code class="language-plaintext highlighter-rouge">13</code> pertenece a la stack cookie ya que sigue el formato normal terminando el qword en <code class="language-plaintext highlighter-rouge">00</code>, la posición <code class="language-plaintext highlighter-rouge">15</code> pertenece a la función <code class="language-plaintext highlighter-rouge">fox_bar</code>, parte del binario.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, log
 
@@ -322,7 +321,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces, hacemos un leak con los punteros en la posición <code class="language-plaintext highlighter-rouge">13</code> y <code class="language-plaintext highlighter-rouge">15</code>, a este último le restamos el offset y de esta forma obtenemos la stack cookie y la dirección base del binario, con esto ya evadimos 2 de las protecciones que son el <code class="language-plaintext highlighter-rouge">Canary</code> y el <code class="language-plaintext highlighter-rouge">PIE</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, log
 
@@ -439,7 +438,7 @@ Current space rocks: 62.79
 
 
 <p class="plain-text">Ahora nuestro exploit usa el formato <code class="language-plaintext highlighter-rouge">%9$s</code> para mostrar como string el contenido de la posición <code class="language-plaintext highlighter-rouge">9</code>, rellenamos el qword y para esa posición le pasamos la entrada <code class="language-plaintext highlighter-rouge">got</code> de la función <code class="language-plaintext highlighter-rouge">puts</code>, entonces ejecutará algún tipo de <code class="language-plaintext highlighter-rouge">printf(puts@got)</code> que muestra la dirección de <code class="language-plaintext highlighter-rouge">puts</code> en memoria y al restar el offset nos da la dirección base de libc.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from </span><span class="p">pwn</span><span class="o"> import</span><span class="p"> gdb, p64, u64, log
 
@@ -497,7 +496,7 @@ pwndbg></span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Vamos con la siguiente vulnerabilidad, mediante un bucle <code class="language-plaintext highlighter-rouge">for</code> restaremos <code class="language-plaintext highlighter-rouge">srocks</code> un total de <code class="language-plaintext highlighter-rouge">7</code> veces, hasta que sea menor a <code class="language-plaintext highlighter-rouge">20</code> unidades, entonces ya podemos explotar el buffer overflow el cual dijimos tenia un offset a la cookie de <code class="language-plaintext highlighter-rouge">24</code> bytes, ahí enviamos el canary, <code class="language-plaintext highlighter-rouge">8 B's</code> para <code class="language-plaintext highlighter-rouge">rbp</code> y <code class="language-plaintext highlighter-rouge">8 C's</code> para el return address, además un par de <code class="language-plaintext highlighter-rouge">D's</code> que se guardarán en el stack, asi tenemos el control del flujo de ejecución.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, p64, u64
 
@@ -552,7 +551,7 @@ shell.interactive()</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Una vez controlamos el return address y los valores en el stack simplemente nos queda agregar un ropchain que nos devuelva una shell con <code class="language-plaintext highlighter-rouge">system("/bin/sh");</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, p64, u64
 

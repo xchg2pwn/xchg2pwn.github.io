@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -419,7 +418,7 @@ Size: 0x21688 (with flag bits: 0x21689)
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces iniciamos el exploit, nuestro payload del primer argumento sera rellenar con <code class="language-plaintext highlighter-rouge">A's</code> hasta el return address y en el saltaremos a la dirección en el <code class="language-plaintext highlighter-rouge">heap</code> donde se guarda nuestro segundo argumento y como en el segundo argumento enviamos un <a href="https://github.com/xchg2pwn/BinaryExploitation/blob/main/shellcode/bin_sh.asm">shellcode</a> que nos ejecuta una <code class="language-plaintext highlighter-rouge">/bin/sh</code> el programa nos debería devolver una shell.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python2
 </span><span class="o">import</span><span class="p"> struct
 

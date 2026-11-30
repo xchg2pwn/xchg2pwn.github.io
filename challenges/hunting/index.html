@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -197,7 +196,7 @@ zsh: segmentation fault (core dumped)  ./hunting</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Sabemos que lo que enviemos se interpretará como instrucciones ensamblador, para comprobarlo enviaremos como shellcode un <code class="language-plaintext highlighter-rouge">int3</code> que actuará como breakpoint en el debugger y algunos <code class="language-plaintext highlighter-rouge">nops</code> extra para asegurarnos que se ejecute correctamente.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3</span><span class="p">
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, asm
 
@@ -236,7 +235,7 @@ Searching for value: 'HTB{'
 </code></pre></div></div><br>
 
 <p class="plain-text">El nombre nos da una pista, usaremos una técnica muy conocida llamada <a href="/exploit-development/windows-user/egghunters">egghunter</a> el cual busca una string en toda la memoria, inicia moviendo a <code class="language-plaintext highlighter-rouge">edi</code> los primeros <code class="language-plaintext highlighter-rouge">4</code> bytes de la cadena que son <code class="language-plaintext highlighter-rouge">HTB{</code>, luego mueve a <code class="language-plaintext highlighter-rouge">edx</code> la dirección base desde donde puede iniciar, con un <code class="language-plaintext highlighter-rouge">or</code> obtenemos en <code class="language-plaintext highlighter-rouge">edx</code> la última dirección de la página.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="asm"><div class="highlight"><pre class="highlight">
 <code><span class="o">    mov </span><span class="mi">edi</span><span class="p">,</span><span class="mi"> 0x7b425448</span><span class="c1">   # $edi = HTB{</span><span class="p">
     </span><span class="o">mov</span><span class="mi"> edx</span><span class="p">,</span><span class="mi"> 0x5fffffff</span><span class="c1">   # $edx = 0x5fffffff</span><span class="p">
 
@@ -245,7 +244,7 @@ Searching for value: 'HTB{'
 </code></pre></div></div><br>
 
 <p class="plain-text">La función <code class="language-plaintext highlighter-rouge">.find</code> inicia incrementando la dirección una unidad, luego guarda el estado de los registros y guarda en <code class="language-plaintext highlighter-rouge">ebx</code> la dirección de <code class="language-plaintext highlighter-rouge">edx + 4</code>, en <code class="language-plaintext highlighter-rouge">ecx</code> un <code class="language-plaintext highlighter-rouge">0</code> indica que se pueda leer, luego con una <code class="language-plaintext highlighter-rouge">syscall</code> llamamos a la función <code class="language-plaintext highlighter-rouge">access</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="asm"><div class="highlight"><pre class="highlight">
 <code><span class="o">    .</span><span class="na">find</span><span class="p">:
        </span><span class="o">inc</span><span class="mi"> edx</span><span class="c1">            # increase memory counter
        </span><span class="o">pushad</span><span class="c1">             # save registers
@@ -257,7 +256,7 @@ Searching for value: 'HTB{'
 </code></pre></div></div><br>
 
 <p class="plain-text">Si el valor de retorno termina con <code class="language-plaintext highlighter-rouge">0xf2</code> indica que el retorno es <code class="language-plaintext highlighter-rouge">-14</code> y que hubo un error de tipo <code class="language-plaintext highlighter-rouge">EFAULT</code>, luego restaura los registros, si hubo un error salta a <code class="language-plaintext highlighter-rouge">.page</code> para saltar a la siguiente página hasta que sea accesible, si ya es válida inicia un bucle donde compara el contenido de la dirección con <code class="language-plaintext highlighter-rouge">HTB{</code> hasta que sea igual.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="asm"><div class="highlight"><pre class="highlight">
 <code><span class="o">       cmp </span><span class="mi">al</span><span class="p">,</span><span class="mi"> 0xf2</span><span class="c1">       # cmp return with EFAULT
        </span><span class="o">popad</span><span class="c1">              # restore registers
        </span><span class="o">jz .</span><span class="na">page</span><span class="c1">           # if zf == 1 -> increase page
@@ -266,7 +265,7 @@ Searching for value: 'HTB{'
 </code></pre></div></div><br>
 
 <p class="plain-text">Una vez que tenemos en <code class="language-plaintext highlighter-rouge">edx</code> la dirección donde inicia la <code class="language-plaintext highlighter-rouge">flag</code> la guardaremos en <code class="language-plaintext highlighter-rouge">ecx</code> como segundo argumento de <code class="language-plaintext highlighter-rouge">write</code>, el primero es el descriptor donde usaremos <code class="language-plaintext highlighter-rouge">1</code> indicando el <code class="language-plaintext highlighter-rouge">stdout</code>, al final en edx la longitud que son <code class="language-plaintext highlighter-rouge">0x24</code> bytes.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="asm"><div class="highlight"><pre class="highlight">
 <code><span class="o">       mov</span><span class="mi"> ecx</span><span class="p">,</span><span class="mi"> edx</span><span class="c1">       # $ecx = flag
        </span><span class="o">push</span><span class="mi"> 0x1</span><span class="c1">           # stdout
        </span><span class="o">pop</span><span class="mi"> ebx</span><span class="c1">            # $ebx = stdout
@@ -278,7 +277,7 @@ Searching for value: 'HTB{'
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces el exploit envía un egghunter, este inicia en <code class="language-plaintext highlighter-rouge">0x5fffffff</code> a buscar páginas válidas con <code class="language-plaintext highlighter-rouge">access</code>, luego de ello incrementa la dirección por unidad hasta encontrar la dirección donde inicia con <code class="language-plaintext highlighter-rouge">HTB{</code>, una vez lo encontramos lo enviamos al <code class="language-plaintext highlighter-rouge">stdout</code> con <code class="language-plaintext highlighter-rouge">write</code>, al ejecutar nuestro exploit realiza todo el proceso y nos muestra la <code class="language-plaintext highlighter-rouge">flag</code>.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, asm
 

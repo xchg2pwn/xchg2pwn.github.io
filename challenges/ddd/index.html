@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -188,7 +187,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Automatizamos esto script de <code class="language-plaintext highlighter-rouge">python</code> recibiendo la dirección y restando el offset.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, log
 
@@ -311,7 +310,7 @@ LEGEND:</span><span class="am"> STACK</span><span class="p"> |</span><span class
 </code></pre></div></div><br>
 
 <p class="plain-text">Escribiremos en la entrada <code class="language-plaintext highlighter-rouge">got</code> de <code class="language-plaintext highlighter-rouge">__strlen_evex</code> un qword de <code class="language-plaintext highlighter-rouge">A's</code>, al ejecutarlo podemos ver que corrompe al intentar saltar a la dirección que sobrescribimos.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb
 
@@ -360,7 +359,7 @@ shell.interactive()</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Entonces en la entrada <code class="language-plaintext highlighter-rouge">got</code> que sabemos que se ejecuta escribimos el <code class="language-plaintext highlighter-rouge">one_gadget</code>, esto para ver si funciona o no y si pasa el segundo caso saber el porque no lo hace.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, p64
 
@@ -420,7 +419,7 @@ Breakpoint 1, </span><span class="am">maybe_script_execute</span><span class="p"
 </code></pre></div></div><br>
 
 <p class="plain-text">En el exploit el primer write ejecutará un <code class="language-plaintext highlighter-rouge">mov rdx, r12</code> y hace una llamada a la entrada <code class="language-plaintext highlighter-rouge">got</code> de <code class="language-plaintext highlighter-rouge">memcpy</code>, el segundo write lo haremos a la entrada <code class="language-plaintext highlighter-rouge">got</code> de <code class="language-plaintext highlighter-rouge">memcpy</code> y será el <code class="language-plaintext highlighter-rouge">one_gadget</code> que se ejecutará en la llamada y deberia devolver una shell.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from </span><span class="p">pwn</span><span class="o"> import</span><span class="p"> process, p64
 

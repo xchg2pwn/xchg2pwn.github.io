@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -146,7 +145,7 @@
 <br><h3 class="post-title">Reversing</h3><br>
 
 <p class="plain-text">Al ejecutar el <a href="https://github.com/xchg2pwn/ExploitDevelopment/blob/main/RemoteNoteKeeper_CTF/RemoteNoteKeeper.exe">binario</a> muestra que se ha creado un directorio llamado <code class="language-plaintext highlighter-rouge">NOTES</code> y que se inició un servidor en el puerto <code class="language-plaintext highlighter-rouge">1337</code> por lo que se debería haber iniciado un listener.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor windows"><div class="highlight"><pre class="highlight">
 <code><span class="p">PS C:\Users\user\Desktop></span><span class="am"> .\RemoteNoteKeeper.exe</span><span class="p">
 [*] Directory "NOTES" created or already exists.
 [+] Server listening on port 1337...</span>
@@ -246,7 +245,7 @@ Name                 Value
 <a href="/challenges/remotenotekeeper/14.png" target="_blank"><div><p><img src="/challenges/remotenotekeeper/14.png"></p></div></a>
 
 <p class="plain-text">Entonces podemos crear un script en <code class="language-plaintext highlighter-rouge">python</code> que itere en cada uno de los valores del array y realize el proceso <code class="language-plaintext highlighter-rouge">xor</code> sobre el carácter actual y la key en la posición del modulo de <code class="language-plaintext highlighter-rouge">i % 3</code>, al ejecutarlo nos muestra la contraseña original que podemos usar.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3</span><span class="p">
 
 password </span><span class="o">=</span><span class="p"> [</span><span class="mi">11</span><span class="p">,</span><span class="mi"> 23</span><span class="p">, </span><span class="mi">0</span><span class="p">,</span><span class="mi"> 93</span><span class="p">,</span><span class="mi"> 95</span><span class="p">, </span><span class="mi">65</span><span class="p">,</span><span class="mi"> 7</span><span class="p">,</span><span class="mi"> 28</span><span class="p">,</span><span class="mi"> 22</span><span class="p">, </span><span class="mi">27</span><span class="p">,</span><span class="mi"> 1</span><span class="p">]
@@ -325,7 +324,7 @@ DEBUG.txt
 <br><h3 class="post-title">Explotación</h3><br>
 
 <p class="plain-text">Iniciaremos nuestro exploit automatizando el proceso anterior en un script de <code class="language-plaintext highlighter-rouge">python</code>, de esta forma obtenemos la dirección base del binario que utilizaremos después.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote, log
 
@@ -345,7 +344,7 @@ log.info(</span><span class="no">f</span><span class="s">"Binary base: </span><s
 </code></pre></div></div><br>
 
 <p class="plain-text">Vamos con la vulnerabilidad real, en la función <code class="language-plaintext highlighter-rouge">NOTE</code> sabemos que hay un buffer overflow, enviamos <code class="language-plaintext highlighter-rouge">4076 A's</code> para rellenar el buffer antes de ebp, <code class="language-plaintext highlighter-rouge">4 B's</code> que será el valor de <code class="language-plaintext highlighter-rouge">ebp</code> en el <code class="language-plaintext highlighter-rouge">leave</code> y <code class="language-plaintext highlighter-rouge">4 C's</code> que tomarán el valor del return address, finalmente algunas <code class="language-plaintext highlighter-rouge">D's</code> que se deberian almacenar en el stack si todo sale bien.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote
 
@@ -362,7 +361,7 @@ shell.sendafter(</span><span class="no">b</span><span class="s">"> "</span><span
 </code></pre></div></div><br>
 
 <p class="plain-text">Enviamos el exploit pero encontramos un problema y aunque lo primero es correcto y tenemos el offset al return address, debido a la limitación de espacio en el stack solo encontramos <code class="language-plaintext highlighter-rouge">7 D's</code> representadas en el stack que no es un espacio suficiente para guardar un shellcode en el stack y saltar a el con un gadget <code class="language-plaintext highlighter-rouge">jmp esp</code> o similar.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor windows"><div class="highlight"><pre class="highlight">
 <code><span class="ro">0:000></span><span class="p"> g
 (26b8.1fe8): Access violation - code c0000005 (first chance)
 First chance exceptions are reported before any exception handling.
@@ -384,7 +383,7 @@ cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00010246
 </code></pre></div></div><br>
 
 <p class="plain-text">Lo interesante está cuando no sobrescribimos valores después del return address.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote
 
@@ -400,7 +399,7 @@ shell.sendafter(</span><span class="no">b</span><span class="s">"> "</span><span
 </code></pre></div></div><br>
 
 <p class="plain-text">Cuando se corrompe el programa en el stack está almacenado un puntero al buffer, entonces podríamos ejecutar un gadget <code class="language-plaintext highlighter-rouge">ret</code> que ejecutará lo que esté en esa dirección y apunta al inicio que son las <code class="language-plaintext highlighter-rouge">A's</code> donde enviaremos un shellcode.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor windows"><div class="highlight"><pre class="highlight">
 <code><span class="ro">0:000></span><span class="p"> g
 (26b8.1fe8): Access violation - code c0000005 (first chance)
 First chance exceptions are reported before any exception handling.
@@ -480,7 +479,7 @@ shellcode += b"\x6e"</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">El exploit inicia obteniendo la base del binario a través del leak con la función <code class="language-plaintext highlighter-rouge">DEBUG</code>, esto para evitar el <code class="language-plaintext highlighter-rouge">ASLR</code>, luego creará una nota con <code class="language-plaintext highlighter-rouge">NOTE</code> la cual inicia con el shellcode, luego rellena con <code class="language-plaintext highlighter-rouge">A's</code> hasta el offset del return address y en él ejecutará un <code class="language-plaintext highlighter-rouge">ret</code> que retornará al inicio del buffer donde ejecuta el shellcode de la revshell.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> remote, p32
 

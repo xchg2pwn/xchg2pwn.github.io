@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -164,7 +163,7 @@ ADDR: 0x569751a0</span>
 <a href="/challenges/shellcoding/4.png" target="_blank"><div><p><img src="/challenges/shellcoding/4.png"></p></div></a>
 
 <p class="plain-text">Entonces la explotación es simple, enviaremos un <code class="language-plaintext highlighter-rouge">int3</code> que nos servirá como breakpoint y <code class="language-plaintext highlighter-rouge">3 nops</code>, si podemos ejecutarlos podemos ejecutar otras instrucciones.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, asm
 
@@ -221,7 +220,7 @@ hackdef{f4k3_fl4g6_4_t35t1ng}</span>
 <a href="/challenges/shellcoding/5.png" target="_blank"><div><p><img src="/challenges/shellcoding/5.png"></p></div></a>
 
 <p class="plain-text">Según las convenciones de registros sabemos que el valor de retorno se almacena en el registro <code class="language-plaintext highlighter-rouge">eax</code>, lo que podemos hacer es a través del shellcode darle el valor de <code class="language-plaintext highlighter-rouge">0x48</code> a eax, para que al retornar cumpla la validación, algo a tener en cuenta es que necesitamos enviar <code class="language-plaintext highlighter-rouge">9</code> bytes y no menos, por lo que el resto lo rellenamos con nops.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, asm, log
 
@@ -255,7 +254,7 @@ shell.close()</span>
 <a href="/challenges/shellcoding/6.png" target="_blank"><div><p><img src="/challenges/shellcoding/6.png"></p></div></a>
 
 <p class="plain-text">Entonces, ya que tenemos el leak podemos simplemente recibir la dirección de la variable y cambiar su valor por <code class="language-plaintext highlighter-rouge">0x43</code>, de esta forma pasamos las 2 comprobaciones.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, asm, log
 
@@ -312,7 +311,7 @@ End of assembler dump.
 </code></pre></div></div><br>
 
 <p class="plain-text">Guardamos en <code class="language-plaintext highlighter-rouge">edi</code> el valor del <code class="language-plaintext highlighter-rouge">ebp</code> del <code class="language-plaintext highlighter-rouge">main</code> que encontramos en <code class="language-plaintext highlighter-rouge">[ebp]</code>, restamos <code class="language-plaintext highlighter-rouge">0x14</code> y movemos a esa dirección el byte <code class="language-plaintext highlighter-rouge">0x44</code> que pasa ambas validaciones.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, asm, log
 
@@ -344,7 +343,7 @@ shell.close()</span>
 </code></pre></div></div><br>
 
 <p class="plain-text">Ya con los <code class="language-plaintext highlighter-rouge">3</code> exploits funcionales lo único que nos queda es hacer una cadena de los 3 exploits para que al ejecutarlo nos devuelva el contenido de todas las <code class="language-plaintext highlighter-rouge">6</code> flags.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, asm, log
 

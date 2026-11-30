@@ -2,7 +2,6 @@
 <html>
   <head>
   <meta charset="utf-8">
-  <script>try{if(sessionStorage.getItem("intro-vista"))document.documentElement.classList.add("sin-intro");sessionStorage.setItem("intro-vista","1")}catch(e){}</script>
   <meta name="viewport" content="width=device-width initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="noindex">
@@ -179,7 +178,7 @@
 </code></pre></div></div><br>
 
 <p class="plain-text">Podemos crear un payload, enviaremos <code class="language-plaintext highlighter-rouge">14 A's</code> para rellenar el buffer antes de <code class="language-plaintext highlighter-rouge">ebp</code>, <code class="language-plaintext highlighter-rouge">4 B's</code> que serán el valor de ebp en el <code class="language-plaintext highlighter-rouge">leave</code> y <code class="language-plaintext highlighter-rouge">4 C's</code> que tomarán el valor del return address, y finalmente algunas <code class="language-plaintext highlighter-rouge">D's</code> que simplemente se guardarán en el stack.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb
 
@@ -228,7 +227,7 @@ JMP Instructions
 </code></pre></div></div><br>
 
 <p class="plain-text">Lo primero que ejecutaremos serán las <code class="language-plaintext highlighter-rouge">2</code> primeras instrucciones de un <a href="https://github.com/xchg2pwn/BinaryExploitation/blob/main/shellcode/bin_sh.asm">shellcode</a> que pesan <code class="language-plaintext highlighter-rouge">3</code> bytes, luego de ello hacemos un short jump <code class="language-plaintext highlighter-rouge">14</code> bytes más adelante.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!/usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> gdb, p32, asm
 
@@ -268,7 +267,7 @@ pwndbg></span><span class="p"> x/3i $esp
 </code></pre></div></div><br>
 
 <p class="plain-text">El shellcode pesa apenas <code class="language-plaintext highlighter-rouge">21</code> bytes y ya enviamos <code class="language-plaintext highlighter-rouge">3</code> de ellos, lo que nos deja <code class="language-plaintext highlighter-rouge">18</code> restantes, afortunadamente <code class="language-plaintext highlighter-rouge">18</code> bytes es justo el tamaño del offset por lo que podemos cambiarlo por las <code class="language-plaintext highlighter-rouge">A's</code>, así ejecutamos el shellcode en 2 partes.</p>
-<div class="language-python highlighter-rouge contenedor"><div class="highlight"><pre class="highlight">
+<div class="language-python highlighter-rouge contenedor codigo" data-lang="python"><div class="highlight"><pre class="highlight">
 <code><span class="c1">#!usr/bin/python3
 </span><span class="o">from</span><span class="p"> pwn</span><span class="o"> import</span><span class="p"> process, p32, asm
 
