@@ -7082,3 +7082,22 @@ pre.highlight code,
 
 /* Fondo oscuro para que las barras del navegador en movil no se vean blancas */
 body { background-color: #191919; }
+
+/* Transiciones entre paginas (View Transitions: Safari 18.2+, Chrome 126+) */
+@view-transition { navigation: auto; }
+header.panel-main, header.panel-cover { view-transition-name: portada; }
+::view-transition-group(portada) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-old(root) { animation: 0.15s ease-out both vt-salida; }
+::view-transition-new(root) { animation: 0.3s ease-out 0.1s both vt-entrada; }
+@keyframes vt-salida { to { opacity: 0; } }
+@keyframes vt-entrada { from { opacity: 0; transform: translateY(14px); } }
+::view-transition-image-pair(portada) { overflow: hidden; }
+::view-transition-old(portada), ::view-transition-new(portada) { width: 100%; height: 100%; object-fit: none; object-position: 50% 50%; }
+header .user-image { view-transition-name: foto; }
+header .panel-cover__title { view-transition-name: titulo; }
+header .panel-cover__description { view-transition-name: descripcion; }
+header .navigation--social { view-transition-name: redes; }
+::view-transition-group(foto), ::view-transition-group(titulo), ::view-transition-group(descripcion), ::view-transition-group(redes) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-old(titulo), ::view-transition-new(titulo), ::view-transition-old(descripcion), ::view-transition-new(descripcion), ::view-transition-old(redes), ::view-transition-new(redes) { width: 100%; height: 100%; object-fit: none; object-position: 50% 50%; }
+/* La animacion de entrada del titulo/descripcion solo en la primera pagina de la visita */
+.sin-intro header .scale-up-center, .sin-intro header .slide-top { animation: none; -webkit-animation: none; }
